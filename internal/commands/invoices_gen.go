@@ -164,7 +164,7 @@ func newInvoicesCreateCmd(app *cli.App) *cobra.Command {
 	f := cmd.Flags()
 	f.Float64Var(&v0, "cash-discount", 0, "Cash discount percentage.")
 	f.IntVar(&v1, "cash-discount-days", 0, "Cash discount validity in days.")
-	f.StringVar(&v2, "category", "", "Invoice category.")
+	f.StringVar(&v2, "category", "", "Invoice category. When omitted, defaults to `default`.")
 	f.StringVar(&v3, "change-address", "", "Replace recipient address from selected source.")
 	f.IntVar(&v4, "contact-id", 0, "External contact person ID.")
 	f.StringVar(&v5, "currency", "", "Currency code.")
