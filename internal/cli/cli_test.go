@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"github.com/whatwedo/moco-cli/internal/client"
+	"github.com/whatwedo/moco-cli/internal/config"
 )
 
 func TestWriteOutput(t *testing.T) {
@@ -160,6 +161,9 @@ func TestExecuteEndToEnd(t *testing.T) {
 }
 
 func TestExecuteMissingConfig(t *testing.T) {
+	t.Setenv(config.EnvEndpoint, "")
+	t.Setenv(config.EnvToken, "")
+
 	app := &App{Version: "test", Out: &bytes.Buffer{}}
 	err := app.Execute(context.Background(), client.Request{Method: http.MethodGet, Path: "/x"})
 	if _, ok := err.(*UsageError); !ok {
