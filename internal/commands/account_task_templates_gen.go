@@ -43,7 +43,7 @@ func newAccountTaskTemplatesCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/account/task_templates"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -83,7 +83,7 @@ func newAccountTaskTemplatesCreateCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v3, "name", "", "")
 	f.BoolVar(&v4, "project-default", false, "")
 	f.IntVar(&v5, "revenue-category-id", 0, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -175,7 +175,7 @@ func newAccountTaskTemplatesPatchCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/account/task_templates/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -215,7 +215,7 @@ func newAccountTaskTemplatesPatchCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v3, "name", "", "")
 	f.BoolVar(&v4, "project-default", false, "")
 	f.IntVar(&v5, "revenue-category-id", 0, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -234,7 +234,7 @@ func newAccountTaskTemplatesUpdateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/account/task_templates/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -274,6 +274,6 @@ func newAccountTaskTemplatesUpdateCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v3, "name", "", "")
 	f.BoolVar(&v4, "project-default", false, "")
 	f.IntVar(&v5, "revenue-category-id", 0, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

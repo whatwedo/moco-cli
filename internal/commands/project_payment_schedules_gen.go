@@ -45,7 +45,7 @@ func newProjectPaymentSchedulesCreateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/projects/{project_id}/payment_schedules"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -85,7 +85,7 @@ func newProjectPaymentSchedulesCreateCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v3, "net-total", 0, "")
 	f.IntVar(&v4, "project-id", 0, "")
 	f.StringVar(&v5, "title", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -265,7 +265,7 @@ func newProjectPaymentSchedulesPatchCmd(app *cli.App) *cobra.Command {
 			path := "/projects/{project_id}/payment_schedules/{id}"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
 			path = strings.Replace(path, "{id}", url.PathEscape(args[1]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -305,7 +305,7 @@ func newProjectPaymentSchedulesPatchCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v3, "net-total", 0, "")
 	f.IntVar(&v4, "project-id", 0, "")
 	f.StringVar(&v5, "title", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -325,7 +325,7 @@ func newProjectPaymentSchedulesUpdateCmd(app *cli.App) *cobra.Command {
 			path := "/projects/{project_id}/payment_schedules/{id}"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
 			path = strings.Replace(path, "{id}", url.PathEscape(args[1]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -365,6 +365,6 @@ func newProjectPaymentSchedulesUpdateCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v3, "net-total", 0, "")
 	f.IntVar(&v4, "project-id", 0, "")
 	f.StringVar(&v5, "title", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

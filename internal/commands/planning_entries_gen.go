@@ -49,7 +49,7 @@ func newPlanningEntriesCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/planning_entries"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -113,7 +113,7 @@ func newPlanningEntriesCreateCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v9, "tentative", false, "")
 	f.StringVar(&v10, "title", "", "")
 	f.IntVar(&v11, "user-id", 0, "Optional and only accepted when caller can modify user assignment.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -231,7 +231,7 @@ func newPlanningEntriesPatchCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/planning_entries/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -295,7 +295,7 @@ func newPlanningEntriesPatchCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v9, "tentative", false, "")
 	f.StringVar(&v10, "title", "", "")
 	f.IntVar(&v11, "user-id", 0, "Optional and only accepted when caller can modify user assignment.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -320,7 +320,7 @@ func newPlanningEntriesUpdateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/planning_entries/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -384,6 +384,6 @@ func newPlanningEntriesUpdateCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v9, "tentative", false, "")
 	f.StringVar(&v10, "title", "", "")
 	f.IntVar(&v11, "user-id", 0, "Optional and only accepted when caller can modify user assignment.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

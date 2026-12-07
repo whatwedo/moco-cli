@@ -58,7 +58,7 @@ func newContactsCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/contacts/people"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -158,7 +158,7 @@ func newContactsCreateCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v18, "work-email", "", "")
 	f.StringVar(&v19, "work-fax", "", "")
 	f.StringVar(&v20, "work-phone", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -285,7 +285,7 @@ func newContactsPatchCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/contacts/people/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -385,7 +385,7 @@ func newContactsPatchCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v18, "work-email", "", "")
 	f.StringVar(&v19, "work-fax", "", "")
 	f.StringVar(&v20, "work-phone", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -419,7 +419,7 @@ func newContactsUpdateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/contacts/people/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -519,6 +519,6 @@ func newContactsUpdateCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v18, "work-email", "", "")
 	f.StringVar(&v19, "work-fax", "", "")
 	f.StringVar(&v20, "work-phone", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

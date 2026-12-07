@@ -45,7 +45,7 @@ func newOffersAssignCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/offers/{id}/assign"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -73,7 +73,7 @@ func newOffersAssignCmd(app *cli.App) *cobra.Command {
 	f.IntVar(&v0, "company-id", 0, "")
 	f.IntVar(&v1, "deal-id", 0, "")
 	f.IntVar(&v2, "project-id", 0, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -105,7 +105,7 @@ func newOffersCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/offers"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -201,7 +201,7 @@ func newOffersCreateCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v17, "title", "", "")
 	f.BoolVar(&v18, "totals-section-visible", false, "")
 	f.IntVar(&v19, "vat-code-id", 0, "ID of an active sale VAT code in the account.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -352,7 +352,7 @@ func newOffersPatchCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/offers/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -428,7 +428,7 @@ func newOffersPatchCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v12, "title", "", "")
 	f.BoolVar(&v13, "totals-section-visible", false, "")
 	f.IntVar(&v14, "vat-code-id", 0, "ID of an active sale VAT code in the account.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -472,7 +472,7 @@ func newOffersSendEmailCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/offers/{id}/send_email"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -512,7 +512,7 @@ func newOffersSendEmailCmd(app *cli.App) *cobra.Command {
 	f.IntVar(&v3, "letter-paper-id", 0, "")
 	f.StringVar(&v4, "subject", "", "")
 	f.StringVar(&v5, "text", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -540,7 +540,7 @@ func newOffersUpdateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/offers/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -616,7 +616,7 @@ func newOffersUpdateCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v12, "title", "", "")
 	f.BoolVar(&v13, "totals-section-visible", false, "")
 	f.IntVar(&v14, "vat-code-id", 0, "ID of an active sale VAT code in the account.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -630,7 +630,7 @@ func newOffersUpdateStatusCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/offers/{id}/update_status"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -650,6 +650,6 @@ func newOffersUpdateStatusCmd(app *cli.App) *cobra.Command {
 	}
 	f := cmd.Flags()
 	f.StringVar(&v0, "status", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

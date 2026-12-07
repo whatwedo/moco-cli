@@ -145,7 +145,7 @@ func emitCommand(group string, c Command) string {
 		fmt.Fprintf(&b, "\tf.%s(&%s, %s, %s, %s)\n", flagFunc(f.Type), f.varName, goString(f.Flag), flagDefault(f.Type), goString(f.Desc))
 	}
 	if c.HasBody {
-		b.WriteString("\tf.StringVar(&data, \"data\", \"\", \"request body as JSON object\")\n")
+		b.WriteString("\tf.StringVar(&data, \"data\", \"\", \"request body as JSON object, @file to read it from a file, @- from stdin\")\n")
 	}
 
 	b.WriteString("\treturn cmd\n}\n")
@@ -190,7 +190,7 @@ func emitRunBody(c Command, flags []genFlag) string {
 
 	// Request body.
 	if c.HasBody {
-		b.WriteString("\t\t\tbody, err := cli.ParseData(data)\n\t\t\tif err != nil {\n\t\t\t\treturn err\n\t\t\t}\n")
+		b.WriteString("\t\t\tbody, err := cli.ParseData(data, cmd.InOrStdin())\n\t\t\tif err != nil {\n\t\t\t\treturn err\n\t\t\t}\n")
 		for _, f := range flags {
 			if f.kind != "body" {
 				continue

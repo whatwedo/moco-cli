@@ -64,7 +64,7 @@ func newProjectsAssignProjectGroupCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/projects/{id}/assign_project_group"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -84,7 +84,7 @@ func newProjectsAssignProjectGroupCmd(app *cli.App) *cobra.Command {
 	}
 	f := cmd.Flags()
 	f.IntVar(&v0, "project-group-id", 0, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -151,7 +151,7 @@ func newProjectsCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/projects"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -291,7 +291,7 @@ func newProjectsCreateCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v28, "setting-include-time-report", false, "Include time report in billing output.")
 	f.BoolVar(&v29, "skip-favorite", false, "Do not add this project to favorites for the creator.")
 	f.StringVar(&v30, "start-date", "", "Project start date.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -513,7 +513,7 @@ func newProjectsPatchCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/projects/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -653,7 +653,7 @@ func newProjectsPatchCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v28, "setting-include-time-report", false, "Include time report in billing output.")
 	f.BoolVar(&v29, "skip-favorite", false, "Do not add this project to favorites for the creator.")
 	f.StringVar(&v30, "start-date", "", "Project start date.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -765,7 +765,7 @@ func newProjectsUpdateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/projects/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -905,6 +905,6 @@ func newProjectsUpdateCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v28, "setting-include-time-report", false, "Include time report in billing output.")
 	f.BoolVar(&v29, "skip-favorite", false, "Do not add this project to favorites for the creator.")
 	f.StringVar(&v30, "start-date", "", "Project start date.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

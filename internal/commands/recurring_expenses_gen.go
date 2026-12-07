@@ -56,7 +56,7 @@ func newRecurringExpensesCreateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/projects/{project_id}/recurring_expenses"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -136,7 +136,7 @@ func newRecurringExpensesCreateCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v13, "unit-cost", 0, "")
 	f.Float64Var(&v14, "unit-price", 0, "")
 	f.IntVar(&v15, "user-id", 0, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -306,7 +306,7 @@ func newRecurringExpensesPatchCmd(app *cli.App) *cobra.Command {
 			path := "/projects/{project_id}/recurring_expenses/{id}"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
 			path = strings.Replace(path, "{id}", url.PathEscape(args[1]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -386,7 +386,7 @@ func newRecurringExpensesPatchCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v13, "unit-cost", 0, "")
 	f.Float64Var(&v14, "unit-price", 0, "")
 	f.IntVar(&v15, "user-id", 0, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -434,7 +434,7 @@ func newRecurringExpensesUpdateCmd(app *cli.App) *cobra.Command {
 			path := "/projects/{project_id}/recurring_expenses/{id}"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
 			path = strings.Replace(path, "{id}", url.PathEscape(args[1]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -514,6 +514,6 @@ func newRecurringExpensesUpdateCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v13, "unit-cost", 0, "")
 	f.Float64Var(&v14, "unit-price", 0, "")
 	f.IntVar(&v15, "user-id", 0, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

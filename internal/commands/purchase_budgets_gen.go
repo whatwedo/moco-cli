@@ -40,7 +40,7 @@ func newPurchaseBudgetsCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/purchases/budgets"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -68,7 +68,7 @@ func newPurchaseBudgetsCreateCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v0, "active", false, "")
 	f.StringVar(&v1, "cost-category", "", "")
 	f.StringVar(&v2, "title", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -125,7 +125,7 @@ func newPurchaseBudgetsPatchCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/purchases/budgets/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -153,7 +153,7 @@ func newPurchaseBudgetsPatchCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v0, "active", false, "")
 	f.StringVar(&v1, "cost-category", "", "")
 	f.StringVar(&v2, "title", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -168,7 +168,7 @@ func newPurchaseBudgetsTargetUpdateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/purchases/budgets/{id}/target"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -192,7 +192,7 @@ func newPurchaseBudgetsTargetUpdateCmd(app *cli.App) *cobra.Command {
 	f := cmd.Flags()
 	f.Float64Var(&v0, "target-amount", 0, "The target budget amount.")
 	f.IntVar(&v1, "year", 0, "The budget year. Defaults to the current year if omitted.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -208,7 +208,7 @@ func newPurchaseBudgetsUpdateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/purchases/budgets/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -236,6 +236,6 @@ func newPurchaseBudgetsUpdateCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v0, "active", false, "")
 	f.StringVar(&v1, "cost-category", "", "")
 	f.StringVar(&v2, "title", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

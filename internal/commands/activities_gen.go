@@ -42,7 +42,7 @@ func newActivitiesBulkCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/activities/bulk"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -58,7 +58,7 @@ func newActivitiesBulkCreateCmd(app *cli.App) *cobra.Command {
 		},
 	}
 	f := cmd.Flags()
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -83,7 +83,7 @@ func newActivitiesCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/activities"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -151,7 +151,7 @@ func newActivitiesCreateCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v10, "stop-timer", false, "If true, stops any running timer before applying the update. This allows updating `seconds` even when a timer is running.")
 	f.StringVar(&v11, "tag", "", "Optional activity tag label.")
 	f.IntVar(&v12, "task-id", 0, "Task/service ID.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -184,7 +184,7 @@ func newActivitiesDisregardCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/activities/disregard"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -216,7 +216,7 @@ func newActivitiesDisregardCmd(app *cli.App) *cobra.Command {
 	f.IntVar(&v1, "customer-id", 0, "Deprecated alias for `company_id`.")
 	f.IntVar(&v2, "project-id", 0, "Optional project scope.")
 	f.StringVar(&v3, "reason", "", "Reason shown in history/audit context.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -363,7 +363,7 @@ func newActivitiesPatchCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/activities/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -431,7 +431,7 @@ func newActivitiesPatchCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v10, "stop-timer", false, "If true, stops any running timer before applying the update. This allows updating `seconds` even when a timer is running.")
 	f.StringVar(&v11, "tag", "", "Optional activity tag label.")
 	f.IntVar(&v12, "task-id", 0, "Task/service ID.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -491,7 +491,7 @@ func newActivitiesUpdateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/activities/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -559,7 +559,7 @@ func newActivitiesUpdateCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v10, "stop-timer", false, "If true, stops any running timer before applying the update. This allows updating `seconds` even when a timer is running.")
 	f.StringVar(&v11, "tag", "", "Optional activity tag label.")
 	f.IntVar(&v12, "task-id", 0, "Task/service ID.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -573,7 +573,7 @@ func newActivitiesUpdateBillableSecondsCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/activities/{id}/billable_seconds"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -593,6 +593,6 @@ func newActivitiesUpdateBillableSecondsCmd(app *cli.App) *cobra.Command {
 	}
 	f := cmd.Flags()
 	f.IntVar(&v0, "seconds", 0, "Billable seconds (may differ from worked_seconds).")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

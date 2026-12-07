@@ -38,7 +38,7 @@ func newUserAbsenceRequestsCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/users/absence_requests"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -66,7 +66,7 @@ func newUserAbsenceRequestsCreateCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v0, "approver-user-id", "", "ID of the selected approver.")
 	f.StringVar(&v1, "comment", "", "Comment or reason for the absence request.")
 	f.StringVar(&v2, "type", "", "Absence request type.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 

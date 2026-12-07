@@ -31,7 +31,7 @@ func newSessionCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/session"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -55,7 +55,7 @@ func newSessionCreateCmd(app *cli.App) *cobra.Command {
 	f := cmd.Flags()
 	f.StringVar(&v0, "email", "", "User email within the account referenced by the subdomain.")
 	f.StringVar(&v1, "password", "", "User password.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 

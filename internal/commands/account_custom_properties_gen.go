@@ -48,7 +48,7 @@ func newAccountCustomPropertiesCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/account/custom_properties"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -108,7 +108,7 @@ func newAccountCustomPropertiesCreateCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v8, "print-on-invoice", false, "")
 	f.BoolVar(&v9, "print-on-offer", false, "")
 	f.BoolVar(&v10, "print-on-timesheet", false, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -210,7 +210,7 @@ func newAccountCustomPropertiesPatchCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/account/custom_properties/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -270,7 +270,7 @@ func newAccountCustomPropertiesPatchCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v8, "print-on-invoice", false, "")
 	f.BoolVar(&v9, "print-on-offer", false, "")
 	f.BoolVar(&v10, "print-on-timesheet", false, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -294,7 +294,7 @@ func newAccountCustomPropertiesUpdateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/account/custom_properties/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -354,6 +354,6 @@ func newAccountCustomPropertiesUpdateCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v8, "print-on-invoice", false, "")
 	f.BoolVar(&v9, "print-on-offer", false, "")
 	f.BoolVar(&v10, "print-on-timesheet", false, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

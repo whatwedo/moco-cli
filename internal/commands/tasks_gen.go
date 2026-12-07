@@ -46,7 +46,7 @@ func newTasksCreateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/projects/{project_id}/tasks"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -90,7 +90,7 @@ func newTasksCreateCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v4, "hourly-rate", 0, "")
 	f.IntVar(&v5, "index", 0, "")
 	f.StringVar(&v6, "name", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -199,7 +199,7 @@ func newTasksPatchCmd(app *cli.App) *cobra.Command {
 			path := "/projects/{project_id}/tasks/{id}"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
 			path = strings.Replace(path, "{id}", url.PathEscape(args[1]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -243,7 +243,7 @@ func newTasksPatchCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v4, "hourly-rate", 0, "")
 	f.IntVar(&v5, "index", 0, "")
 	f.StringVar(&v6, "name", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -264,7 +264,7 @@ func newTasksUpdateCmd(app *cli.App) *cobra.Command {
 			path := "/projects/{project_id}/tasks/{id}"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
 			path = strings.Replace(path, "{id}", url.PathEscape(args[1]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -308,6 +308,6 @@ func newTasksUpdateCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v4, "hourly-rate", 0, "")
 	f.IntVar(&v5, "index", 0, "")
 	f.StringVar(&v6, "name", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

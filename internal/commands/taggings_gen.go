@@ -36,7 +36,7 @@ func newTaggingsDeleteCmd(app *cli.App) *cobra.Command {
 			path := "/taggings/{taggable_type}/{taggable_id}"
 			path = strings.Replace(path, "{taggable_type}", url.PathEscape(args[0]), 1)
 			path = strings.Replace(path, "{taggable_id}", url.PathEscape(args[1]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -52,7 +52,7 @@ func newTaggingsDeleteCmd(app *cli.App) *cobra.Command {
 		},
 	}
 	f := cmd.Flags()
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -84,7 +84,7 @@ func newTaggingsPatchCmd(app *cli.App) *cobra.Command {
 			path := "/taggings/{taggable_type}/{taggable_id}"
 			path = strings.Replace(path, "{taggable_type}", url.PathEscape(args[0]), 1)
 			path = strings.Replace(path, "{taggable_id}", url.PathEscape(args[1]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -100,7 +100,7 @@ func newTaggingsPatchCmd(app *cli.App) *cobra.Command {
 		},
 	}
 	f := cmd.Flags()
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -114,7 +114,7 @@ func newTaggingsUpdateCmd(app *cli.App) *cobra.Command {
 			path := "/taggings/{taggable_type}/{taggable_id}"
 			path = strings.Replace(path, "{taggable_type}", url.PathEscape(args[0]), 1)
 			path = strings.Replace(path, "{taggable_id}", url.PathEscape(args[1]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -130,6 +130,6 @@ func newTaggingsUpdateCmd(app *cli.App) *cobra.Command {
 		},
 	}
 	f := cmd.Flags()
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

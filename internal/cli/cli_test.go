@@ -6,7 +6,10 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/whatwedo/moco-cli/internal/client"
@@ -47,7 +50,7 @@ func TestWriteOutputUnknownFormat(t *testing.T) {
 }
 
 func TestParseDataAndEncodeBody(t *testing.T) {
-	body, err := ParseData(`{"name":"x"}`)
+	body, err := ParseData(`{"name":"x"}`, nil)
 	if err != nil {
 		t.Fatalf("ParseData: %v", err)
 	}
@@ -66,9 +69,63 @@ func TestParseDataAndEncodeBody(t *testing.T) {
 	}
 }
 
+func TestParseDataFromFile(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "body.json")
+	if err := os.WriteFile(path, []byte(`{"name":"from file"}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	body, err := ParseData("@"+path, nil)
+	if err != nil {
+		t.Fatalf("ParseData: %v", err)
+	}
+	if body["name"] != "from file" {
+		t.Errorf("body = %v", body)
+	}
+}
+
+func TestParseDataFromStdin(t *testing.T) {
+	body, err := ParseData("@-", strings.NewReader(`{"name":"from stdin"}`))
+	if err != nil {
+		t.Fatalf("ParseData: %v", err)
+	}
+	if body["name"] != "from stdin" {
+		t.Errorf("body = %v", body)
+	}
+}
+
 func TestParseDataInvalid(t *testing.T) {
-	if _, err := ParseData("not json"); err == nil {
-		t.Fatal("expected an error")
+	dir := t.TempDir()
+	invalid := filepath.Join(dir, "invalid.json")
+	if err := os.WriteFile(invalid, []byte("not json"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	missing := filepath.Join(dir, "missing.json")
+
+	tests := []struct {
+		name    string
+		data    string
+		stdin   string
+		wantMsg string
+	}{
+		{name: "literal", data: "not json", wantMsg: "--data is not a valid JSON object"},
+		{name: "literal null", data: "null", wantMsg: "--data is not a valid JSON object"},
+		{name: "literal array", data: "[1]", wantMsg: "--data is not a valid JSON object"},
+		{name: "missing file", data: "@" + missing, wantMsg: "could not read --data: open "},
+		{name: "invalid file", data: "@" + invalid, wantMsg: "invalid.json\" is not a valid JSON object"},
+		{name: "invalid stdin", data: "@-", stdin: "not json", wantMsg: "--data from stdin is not a valid JSON object"},
+		{name: "empty stdin", data: "@-", stdin: "", wantMsg: "--data from stdin is not a valid JSON object"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			_, err := ParseData(tt.data, strings.NewReader(tt.stdin))
+			if _, ok := err.(*UsageError); !ok {
+				t.Fatalf("expected *UsageError, got %T (%v)", err, err)
+			}
+			if !strings.Contains(err.Error(), tt.wantMsg) {
+				t.Errorf("error = %q, want it to contain %q", err, tt.wantMsg)
+			}
+		})
 	}
 }
 

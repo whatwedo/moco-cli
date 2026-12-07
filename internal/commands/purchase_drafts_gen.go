@@ -37,7 +37,7 @@ func newPurchaseDraftsCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/purchases/drafts"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -57,7 +57,7 @@ func newPurchaseDraftsCreateCmd(app *cli.App) *cobra.Command {
 	}
 	f := cmd.Flags()
 	f.StringVar(&v0, "title", "", "Title of the purchase draft.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 

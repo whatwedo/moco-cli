@@ -41,7 +41,7 @@ func newExpensesBulkCreateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/projects/{project_id}/expenses/bulk"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -57,7 +57,7 @@ func newExpensesBulkCreateCmd(app *cli.App) *cobra.Command {
 		},
 	}
 	f := cmd.Flags()
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -87,7 +87,7 @@ func newExpensesCreateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/projects/{project_id}/expenses"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -171,7 +171,7 @@ func newExpensesCreateCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v14, "unit-cost", 0, "Unit internal cost.")
 	f.Float64Var(&v15, "unit-price", 0, "Unit selling price.")
 	f.IntVar(&v16, "user-id", 0, "Responsible user ID (must be active on create).")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -203,7 +203,7 @@ func newExpensesDisregardCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/projects/{project_id}/expenses/disregard"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -223,7 +223,7 @@ func newExpensesDisregardCmd(app *cli.App) *cobra.Command {
 	}
 	f := cmd.Flags()
 	f.StringVar(&v0, "reason", "", "Reason shown in history/audit context.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -411,7 +411,7 @@ func newExpensesPatchCmd(app *cli.App) *cobra.Command {
 			path := "/projects/{project_id}/expenses/{id}"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
 			path = strings.Replace(path, "{id}", url.PathEscape(args[1]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -495,7 +495,7 @@ func newExpensesPatchCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v14, "unit-cost", 0, "Unit internal cost.")
 	f.Float64Var(&v15, "unit-price", 0, "Unit selling price.")
 	f.IntVar(&v16, "user-id", 0, "Responsible user ID (must be active on create).")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -526,7 +526,7 @@ func newExpensesUpdateCmd(app *cli.App) *cobra.Command {
 			path := "/projects/{project_id}/expenses/{id}"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
 			path = strings.Replace(path, "{id}", url.PathEscape(args[1]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -610,6 +610,6 @@ func newExpensesUpdateCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v14, "unit-cost", 0, "Unit internal cost.")
 	f.Float64Var(&v15, "unit-price", 0, "Unit selling price.")
 	f.IntVar(&v16, "user-id", 0, "Responsible user ID (must be active on create).")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

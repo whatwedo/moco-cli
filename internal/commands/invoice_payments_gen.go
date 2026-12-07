@@ -38,7 +38,7 @@ func newInvoicePaymentsBulkCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/invoices/payments/bulk"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -54,7 +54,7 @@ func newInvoicePaymentsBulkCreateCmd(app *cli.App) *cobra.Command {
 		},
 	}
 	f := cmd.Flags()
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -73,7 +73,7 @@ func newInvoicePaymentsCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/invoices/payments"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -117,7 +117,7 @@ func newInvoicePaymentsCreateCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v4, "paid-total", 0, "")
 	f.BoolVar(&v5, "partially-paid", false, "")
 	f.IntVar(&v6, "payment-account-id", 0, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -225,7 +225,7 @@ func newInvoicePaymentsPatchCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/invoices/payments/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -269,7 +269,7 @@ func newInvoicePaymentsPatchCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v4, "paid-total", 0, "")
 	f.BoolVar(&v5, "partially-paid", false, "")
 	f.IntVar(&v6, "payment-account-id", 0, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -289,7 +289,7 @@ func newInvoicePaymentsUpdateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/invoices/payments/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -333,6 +333,6 @@ func newInvoicePaymentsUpdateCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v4, "paid-total", 0, "")
 	f.BoolVar(&v5, "partially-paid", false, "")
 	f.IntVar(&v6, "payment-account-id", 0, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

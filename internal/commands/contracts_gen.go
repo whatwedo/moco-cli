@@ -43,7 +43,7 @@ func newContractsCreateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/projects/{project_id}/contracts"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -79,7 +79,7 @@ func newContractsCreateCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v2, "budget", 0, "")
 	f.Float64Var(&v3, "hourly-rate", 0, "")
 	f.IntVar(&v4, "user-id", 0, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -168,7 +168,7 @@ func newContractsPatchCmd(app *cli.App) *cobra.Command {
 			path := "/projects/{project_id}/contracts/{id}"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
 			path = strings.Replace(path, "{id}", url.PathEscape(args[1]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -200,7 +200,7 @@ func newContractsPatchCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v1, "billable", false, "")
 	f.Float64Var(&v2, "budget", 0, "")
 	f.Float64Var(&v3, "hourly-rate", 0, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -218,7 +218,7 @@ func newContractsUpdateCmd(app *cli.App) *cobra.Command {
 			path := "/projects/{project_id}/contracts/{id}"
 			path = strings.Replace(path, "{project_id}", url.PathEscape(args[0]), 1)
 			path = strings.Replace(path, "{id}", url.PathEscape(args[1]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -250,6 +250,6 @@ func newContractsUpdateCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v1, "billable", false, "")
 	f.Float64Var(&v2, "budget", 0, "")
 	f.Float64Var(&v3, "hourly-rate", 0, "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

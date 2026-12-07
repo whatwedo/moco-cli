@@ -59,7 +59,7 @@ func newApprovalsCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/approvals"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -95,7 +95,7 @@ func newApprovalsCreateCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v2, "note", "", "Optional note attached to the approval request.")
 	f.IntVar(&v3, "target-id", 0, "ID of the invoice or purchase to approve.")
 	f.StringVar(&v4, "target-type", "", "The type of the approval target.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -126,7 +126,7 @@ func newApprovalsDenyCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/approvals/{id}/deny"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -146,7 +146,7 @@ func newApprovalsDenyCmd(app *cli.App) *cobra.Command {
 	}
 	f := cmd.Flags()
 	f.StringVar(&v0, "note", "", "Reason for denial.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 

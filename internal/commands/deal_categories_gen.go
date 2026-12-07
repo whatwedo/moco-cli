@@ -39,7 +39,7 @@ func newDealCategoriesCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/deal_categories"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -63,7 +63,7 @@ func newDealCategoriesCreateCmd(app *cli.App) *cobra.Command {
 	f := cmd.Flags()
 	f.StringVar(&v0, "name", "", "")
 	f.IntVar(&v1, "probability", 0, "Probability in percent (0-100).")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -151,7 +151,7 @@ func newDealCategoriesPatchCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/deal_categories/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -175,7 +175,7 @@ func newDealCategoriesPatchCmd(app *cli.App) *cobra.Command {
 	f := cmd.Flags()
 	f.StringVar(&v0, "name", "", "")
 	f.IntVar(&v1, "probability", 0, "Probability in percent (0-100).")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -190,7 +190,7 @@ func newDealCategoriesUpdateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/deal_categories/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -214,6 +214,6 @@ func newDealCategoriesUpdateCmd(app *cli.App) *cobra.Command {
 	f := cmd.Flags()
 	f.StringVar(&v0, "name", "", "")
 	f.IntVar(&v1, "probability", 0, "Probability in percent (0-100).")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

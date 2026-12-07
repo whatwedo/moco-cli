@@ -41,7 +41,7 @@ func newCommentsBulkCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/comments/bulk"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -69,7 +69,7 @@ func newCommentsBulkCreateCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v0, "commentable-type", "", "")
 	f.StringVar(&v1, "created-at", "", "")
 	f.StringVar(&v2, "text", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -87,7 +87,7 @@ func newCommentsCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/comments"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -127,7 +127,7 @@ func newCommentsCreateCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v3, "commentable-type", "", "Public target type (for example `Project`, `Invoice`, `Purchase`).")
 	f.StringVar(&v4, "created-at", "", "")
 	f.StringVar(&v5, "text", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -239,7 +239,7 @@ func newCommentsPatchCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/comments/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -279,7 +279,7 @@ func newCommentsPatchCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v3, "commentable-type", "", "Public target type (for example `Project`, `Invoice`, `Purchase`).")
 	f.StringVar(&v4, "created-at", "", "")
 	f.StringVar(&v5, "text", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -298,7 +298,7 @@ func newCommentsUpdateCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/comments/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -338,6 +338,6 @@ func newCommentsUpdateCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v3, "commentable-type", "", "Public target type (for example `Project`, `Invoice`, `Purchase`).")
 	f.StringVar(&v4, "created-at", "", "")
 	f.StringVar(&v5, "text", "", "")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

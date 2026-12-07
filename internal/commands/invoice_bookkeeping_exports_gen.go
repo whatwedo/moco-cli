@@ -36,7 +36,7 @@ func newInvoiceBookkeepingExportsCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/invoices/bookkeeping_exports"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -60,7 +60,7 @@ func newInvoiceBookkeepingExportsCreateCmd(app *cli.App) *cobra.Command {
 	f := cmd.Flags()
 	f.StringVar(&v0, "comment", "", "")
 	f.BoolVar(&v1, "trigger-submission", false, "Whether to trigger direct online submission.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 

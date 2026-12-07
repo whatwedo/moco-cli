@@ -70,7 +70,7 @@ func newInvoicesCreateCmd(app *cli.App) *cobra.Command {
 		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/invoices"
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -198,7 +198,7 @@ func newInvoicesCreateCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&v25, "title", "", "Invoice title.")
 	f.IntVar(&v26, "vat-code-id", 0, "VAT code ID for this invoice. Takes precedence over the deprecated `tax` field. Available VAT codes can be fetched via `GET /api/v1/vat_code_sales`.")
 	f.BoolVar(&v27, "without-letter-paper", false, "When set to `true`, creates the invoice without letter paper (white). This takes precedence over `letter_paper_id`.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -212,7 +212,7 @@ func newInvoicesDeleteCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/invoices/{id}"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -232,7 +232,7 @@ func newInvoicesDeleteCmd(app *cli.App) *cobra.Command {
 	}
 	f := cmd.Flags()
 	f.StringVar(&v0, "reason", "", "Human-readable deletion reason for audit/history.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -478,7 +478,7 @@ func newInvoicesSendEmailCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/invoices/{id}/send_email"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -518,7 +518,7 @@ func newInvoicesSendEmailCmd(app *cli.App) *cobra.Command {
 	f.IntVar(&v3, "letter-paper-id", 0, "Optional letter paper ID used for generated PDF.")
 	f.StringVar(&v4, "subject", "", "Email subject.")
 	f.StringVar(&v5, "text", "", "Email body text.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }
 
@@ -574,7 +574,7 @@ func newInvoicesUpdateStatusCmd(app *cli.App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := "/invoices/{id}/update_status"
 			path = strings.Replace(path, "{id}", url.PathEscape(args[0]), 1)
-			body, err := cli.ParseData(data)
+			body, err := cli.ParseData(data, cmd.InOrStdin())
 			if err != nil {
 				return err
 			}
@@ -594,6 +594,6 @@ func newInvoicesUpdateStatusCmd(app *cli.App) *cobra.Command {
 	}
 	f := cmd.Flags()
 	f.StringVar(&v0, "status", "", "Target API status.")
-	f.StringVar(&data, "data", "", "request body as JSON object")
+	f.StringVar(&data, "data", "", "request body as JSON object, @file to read it from a file, @- from stdin")
 	return cmd
 }

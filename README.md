@@ -68,7 +68,9 @@ moco projects list --help
 - **Path parameters** are positional arguments: `moco projects get <id>`.
 - **Query parameters** are flags: `moco activities list --from 2026-01-01 --to 2026-01-31`.
 - **Request bodies**: scalar fields are exposed as flags; for full or nested
-  payloads use `--data` with a raw JSON object. Flags override fields from `--data`.
+  payloads use `--data` with a raw JSON object, `--data @file.json` to read it
+  from a file or `--data @-` to read it from stdin. Flags override fields from
+  `--data`.
 
 ```sh
 # Scalar flags
@@ -79,6 +81,10 @@ moco projects create --data '{"name":"New","customer_id":1,"finish_date":"2026-1
 
 # Combined: --data as base, flags override individual fields
 moco projects create --data '{"customer_id":1}' --name "New"
+
+# Body from a file or from stdin, e.g. for uploads too large for an argument
+moco purchase-drafts create --data @draft.json
+jq '.name = "Copy"' project.json | moco projects create --data @-
 ```
 
 ## Output

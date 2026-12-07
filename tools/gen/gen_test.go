@@ -203,7 +203,7 @@ func TestEmitGroupProducesValidGo(t *testing.T) {
 		"url.PathEscape(args[0])",
 		"f.StringArrayVar(&q1, \"ids\"",
 		`q.Add("ids[]", v)`,
-		"cli.ParseData(data)",
+		"cli.ParseData(data, cmd.InOrStdin())",
 		`Short: "Projekt abrufen"`,
 	} {
 		if !strings.Contains(src, want) {
