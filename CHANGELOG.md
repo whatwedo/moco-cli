@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-07
+
+### Added
+
+- `--data @file.json` reads the request body from a file and `--data @-` from
+  stdin, on every command with a request body. Payloads such as base64-encoded
+  uploads no longer hit the argument size limit of the shell.
+
+### Fixed
+
+- `--data null` is rejected as an invalid JSON object; combined with a body
+  flag it crashed.
+
 ## [0.3.0] - 2026-12-07
 
 ### Added
@@ -74,7 +87,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - JSON output (`--output json|raw`), suitable for piping into `jq`.
 - German command help texts.
 
-[Unreleased]: https://github.com/whatwedo/moco-cli/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/whatwedo/moco-cli/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/whatwedo/moco-cli/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/whatwedo/moco-cli/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/whatwedo/moco-cli/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/whatwedo/moco-cli/compare/v0.1.0...v0.1.1
