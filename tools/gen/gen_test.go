@@ -202,6 +202,7 @@ func TestEmitGroupProducesValidGo(t *testing.T) {
 		"func newProjectsCmd",
 		"url.PathEscape(args[0])",
 		"f.StringArrayVar(&q1, \"ids\"",
+		`q.Add("ids[]", v)`,
 		"cli.ParseData(data)",
 		`Short: "Projekt abrufen"`,
 	} {

@@ -74,7 +74,7 @@ func newReportsCashflowGetCmd(app *cli.App) *cobra.Command {
 				q.Set("from", fmt.Sprint(q0))
 			}
 			for _, v := range q1 {
-				q.Add("kinds", v)
+				q.Add("kinds[]", v)
 			}
 			if cmd.Flags().Changed("page") {
 				q.Set("page", fmt.Sprint(q2))
@@ -127,7 +127,7 @@ func newReportsFinanceGetCmd(app *cli.App) *cobra.Command {
 				q.Set("from", fmt.Sprint(q1))
 			}
 			for _, v := range q2 {
-				q.Add("kinds", v)
+				q.Add("kinds[]", v)
 			}
 			if cmd.Flags().Changed("page") {
 				q.Set("page", fmt.Sprint(q3))

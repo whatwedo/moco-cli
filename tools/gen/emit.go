@@ -178,8 +178,9 @@ func emitRunBody(c Command, flags []genFlag) string {
 				continue
 			}
 			if f.Type == "[]string" {
+				// MOCO only reads repeated values in the `key[]=` form.
 				fmt.Fprintf(&b, "\t\t\tfor _, v := range %s {\n\t\t\t\tq.Add(%s, v)\n\t\t\t}\n",
-					f.varName, goString(f.Key))
+					f.varName, goString(f.Key+"[]"))
 				continue
 			}
 			fmt.Fprintf(&b, "\t\t\tif cmd.Flags().Changed(%s) {\n\t\t\t\tq.Set(%s, fmt.Sprint(%s))\n\t\t\t}\n",
