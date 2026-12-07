@@ -51,9 +51,9 @@ homebrew_casks:
     # Gatekeeper does not block the freshly installed binary.
     hooks:
       post:
-        install: |
-          if OS.mac?
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/moco"]
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/moco"]
           end
 
 checksum:
