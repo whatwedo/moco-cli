@@ -30,7 +30,6 @@ func newPurchaseBookkeepingExportsCreateCmd(app *cli.App) *cobra.Command {
 	var v0 bool
 	var v1 string
 	var v2 bool
-	var v3 bool
 	var data string
 	cmd := &cobra.Command{
 		Use:   "create",
@@ -51,9 +50,6 @@ func newPurchaseBookkeepingExportsCreateCmd(app *cli.App) *cobra.Command {
 			if cmd.Flags().Changed("trigger-submission") {
 				body["trigger_submission"] = v2
 			}
-			if cmd.Flags().Changed("with-direct-online-submission") {
-				body["with_direct_online_submission"] = v3
-			}
 			raw, err := cli.EncodeBody(body)
 			if err != nil {
 				return err
@@ -68,8 +64,7 @@ func newPurchaseBookkeepingExportsCreateCmd(app *cli.App) *cobra.Command {
 	f := cmd.Flags()
 	f.BoolVar(&v0, "archive-after-export", false, "")
 	f.StringVar(&v1, "comment", "", "")
-	f.BoolVar(&v2, "trigger-submission", false, "")
-	f.BoolVar(&v3, "with-direct-online-submission", false, "")
+	f.BoolVar(&v2, "trigger-submission", false, "Whether to trigger direct online submission.")
 	f.StringVar(&data, "data", "", "request body as JSON object")
 	return cmd
 }

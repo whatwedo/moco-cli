@@ -65,6 +65,7 @@ func newInvoicePaymentsCreateCmd(app *cli.App) *cobra.Command {
 	var v3 int
 	var v4 float64
 	var v5 bool
+	var v6 int
 	var data string
 	cmd := &cobra.Command{
 		Use:   "create",
@@ -94,6 +95,9 @@ func newInvoicePaymentsCreateCmd(app *cli.App) *cobra.Command {
 			if cmd.Flags().Changed("partially-paid") {
 				body["partially_paid"] = v5
 			}
+			if cmd.Flags().Changed("payment-account-id") {
+				body["payment_account_id"] = v6
+			}
 			raw, err := cli.EncodeBody(body)
 			if err != nil {
 				return err
@@ -112,6 +116,7 @@ func newInvoicePaymentsCreateCmd(app *cli.App) *cobra.Command {
 	f.IntVar(&v3, "invoice-id", 0, "")
 	f.Float64Var(&v4, "paid-total", 0, "")
 	f.BoolVar(&v5, "partially-paid", false, "")
+	f.IntVar(&v6, "payment-account-id", 0, "")
 	f.StringVar(&data, "data", "", "request body as JSON object")
 	return cmd
 }
@@ -211,6 +216,7 @@ func newInvoicePaymentsPatchCmd(app *cli.App) *cobra.Command {
 	var v3 int
 	var v4 float64
 	var v5 bool
+	var v6 int
 	var data string
 	cmd := &cobra.Command{
 		Use:   "patch <id>",
@@ -241,6 +247,9 @@ func newInvoicePaymentsPatchCmd(app *cli.App) *cobra.Command {
 			if cmd.Flags().Changed("partially-paid") {
 				body["partially_paid"] = v5
 			}
+			if cmd.Flags().Changed("payment-account-id") {
+				body["payment_account_id"] = v6
+			}
 			raw, err := cli.EncodeBody(body)
 			if err != nil {
 				return err
@@ -259,6 +268,7 @@ func newInvoicePaymentsPatchCmd(app *cli.App) *cobra.Command {
 	f.IntVar(&v3, "invoice-id", 0, "")
 	f.Float64Var(&v4, "paid-total", 0, "")
 	f.BoolVar(&v5, "partially-paid", false, "")
+	f.IntVar(&v6, "payment-account-id", 0, "")
 	f.StringVar(&data, "data", "", "request body as JSON object")
 	return cmd
 }
@@ -270,6 +280,7 @@ func newInvoicePaymentsUpdateCmd(app *cli.App) *cobra.Command {
 	var v3 int
 	var v4 float64
 	var v5 bool
+	var v6 int
 	var data string
 	cmd := &cobra.Command{
 		Use:   "update <id>",
@@ -300,6 +311,9 @@ func newInvoicePaymentsUpdateCmd(app *cli.App) *cobra.Command {
 			if cmd.Flags().Changed("partially-paid") {
 				body["partially_paid"] = v5
 			}
+			if cmd.Flags().Changed("payment-account-id") {
+				body["payment_account_id"] = v6
+			}
 			raw, err := cli.EncodeBody(body)
 			if err != nil {
 				return err
@@ -318,6 +332,7 @@ func newInvoicePaymentsUpdateCmd(app *cli.App) *cobra.Command {
 	f.IntVar(&v3, "invoice-id", 0, "")
 	f.Float64Var(&v4, "paid-total", 0, "")
 	f.BoolVar(&v5, "partially-paid", false, "")
+	f.IntVar(&v6, "payment-account-id", 0, "")
 	f.StringVar(&data, "data", "", "request body as JSON object")
 	return cmd
 }

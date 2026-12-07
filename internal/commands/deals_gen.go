@@ -113,7 +113,7 @@ func newDealsCreateCmd(app *cli.App) *cobra.Command {
 	f.IntVar(&v1, "company-id", 0, "Company/customer ID.")
 	f.StringVar(&v2, "currency", "", "")
 	f.IntVar(&v3, "customer-id", 0, "Deprecated alias for `company_id`.")
-	f.IntVar(&v4, "deal-category-id", 0, "Deal category ID.")
+	f.IntVar(&v4, "deal-category-id", 0, "Deal category ID. Required only when `status` is `pending`.")
 	f.StringVar(&v5, "info", "", "")
 	f.Float64Var(&v6, "money", 0, "Deal value in selected currency.")
 	f.StringVar(&v7, "name", "", "")
@@ -169,9 +169,10 @@ func newDealsListCmd(app *cli.App) *cobra.Command {
 	var q4 string
 	var q5 int
 	var q6 int
-	var q7 string
+	var q7 int
 	var q8 string
 	var q9 string
+	var q10 string
 	cmd := &cobra.Command{
 		Use:   "list",
 		Short: "Leads auflisten",
@@ -200,14 +201,17 @@ func newDealsListCmd(app *cli.App) *cobra.Command {
 			if cmd.Flags().Changed("per-page") {
 				q.Set("per_page", fmt.Sprint(q6))
 			}
+			if cmd.Flags().Changed("person-id") {
+				q.Set("person_id", fmt.Sprint(q7))
+			}
 			if cmd.Flags().Changed("status") {
-				q.Set("status", fmt.Sprint(q7))
+				q.Set("status", fmt.Sprint(q8))
 			}
 			if cmd.Flags().Changed("tags") {
-				q.Set("tags", fmt.Sprint(q8))
+				q.Set("tags", fmt.Sprint(q9))
 			}
 			if cmd.Flags().Changed("updated-after") {
-				q.Set("updated_after", fmt.Sprint(q9))
+				q.Set("updated_after", fmt.Sprint(q10))
 			}
 			return app.Execute(cmd.Context(), client.Request{
 				Method: "GET",
@@ -224,9 +228,10 @@ func newDealsListCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&q4, "ids", "", "Comma-separated IDs.")
 	f.IntVar(&q5, "page", 0, "Page number, starting at 1.")
 	f.IntVar(&q6, "per-page", 0, "Page size.")
-	f.StringVar(&q7, "status", "", "")
-	f.StringVar(&q8, "tags", "", "Comma-separated list of deal tag names.")
-	f.StringVar(&q9, "updated-after", "", "ISO 8601 UTC timestamp (e.g. `2026-01-31T14:30:00Z`).")
+	f.IntVar(&q7, "person-id", 0, "")
+	f.StringVar(&q8, "status", "", "")
+	f.StringVar(&q9, "tags", "", "Comma-separated list of deal tag names.")
+	f.StringVar(&q10, "updated-after", "", "ISO 8601 UTC timestamp (e.g. `2026-01-31T14:30:00Z`).")
 	return cmd
 }
 
@@ -315,7 +320,7 @@ func newDealsPatchCmd(app *cli.App) *cobra.Command {
 	f.IntVar(&v1, "company-id", 0, "Company/customer ID.")
 	f.StringVar(&v2, "currency", "", "")
 	f.IntVar(&v3, "customer-id", 0, "Deprecated alias for `company_id`.")
-	f.IntVar(&v4, "deal-category-id", 0, "Deal category ID.")
+	f.IntVar(&v4, "deal-category-id", 0, "Deal category ID. Required only when `status` is `pending`.")
 	f.StringVar(&v5, "info", "", "")
 	f.Float64Var(&v6, "money", 0, "Deal value in selected currency.")
 	f.StringVar(&v7, "name", "", "")
@@ -414,7 +419,7 @@ func newDealsUpdateCmd(app *cli.App) *cobra.Command {
 	f.IntVar(&v1, "company-id", 0, "Company/customer ID.")
 	f.StringVar(&v2, "currency", "", "")
 	f.IntVar(&v3, "customer-id", 0, "Deprecated alias for `company_id`.")
-	f.IntVar(&v4, "deal-category-id", 0, "Deal category ID.")
+	f.IntVar(&v4, "deal-category-id", 0, "Deal category ID. Required only when `status` is `pending`.")
 	f.StringVar(&v5, "info", "", "")
 	f.Float64Var(&v6, "money", 0, "Deal value in selected currency.")
 	f.StringVar(&v7, "name", "", "")

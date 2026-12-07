@@ -143,7 +143,7 @@ func newSchedulesListCmd(app *cli.App) *cobra.Command {
 		},
 	}
 	f := cmd.Flags()
-	f.StringVar(&q0, "absence-code", "", "")
+	f.StringVar(&q0, "absence-code", "", "Filter by absence code: `1` (unplannable absence), `2` (public holiday), `3` (sick day), `4` (holiday), `5` (absence). Comma-separated values are supported (e.g. `3,4`).")
 	f.IntVar(&q1, "absence-request-id", 0, "")
 	f.StringVar(&q2, "from", "", "Schedule range start. Format: YYYY-MM-DD (e.g. `2026-01-01`).")
 	f.StringVar(&q3, "ids", "", "Comma-separated IDs.")
@@ -208,7 +208,7 @@ func newSchedulesPatchCmd(app *cli.App) *cobra.Command {
 		},
 	}
 	f := cmd.Flags()
-	f.StringVar(&v0, "absence-code", "", "")
+	f.StringVar(&v0, "absence-code", "", "Absence code of the schedule: `1` (unplannable absence), `2` (public holiday), `3` (sick day), `4` (holiday), `5` (absence).")
 	f.BoolVar(&v1, "am", false, "")
 	f.StringVar(&v2, "comment", "", "")
 	f.StringVar(&v3, "date", "", "")
@@ -272,7 +272,7 @@ func newSchedulesUpdateCmd(app *cli.App) *cobra.Command {
 		},
 	}
 	f := cmd.Flags()
-	f.StringVar(&v0, "absence-code", "", "")
+	f.StringVar(&v0, "absence-code", "", "Absence code of the schedule: `1` (unplannable absence), `2` (public holiday), `3` (sick day), `4` (holiday), `5` (absence).")
 	f.BoolVar(&v1, "am", false, "")
 	f.StringVar(&v2, "comment", "", "")
 	f.StringVar(&v3, "date", "", "")

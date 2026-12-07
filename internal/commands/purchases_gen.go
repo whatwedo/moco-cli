@@ -263,19 +263,21 @@ func newPurchasesListCmd(app *cli.App) *cobra.Command {
 	var q6 string
 	var q7 string
 	var q8 string
-	var q9 bool
-	var q10 int
+	var q9 string
+	var q10 string
 	var q11 bool
-	var q12 string
-	var q13 int
+	var q12 int
+	var q13 bool
 	var q14 string
-	var q15 string
+	var q15 int
 	var q16 string
 	var q17 string
 	var q18 string
-	var q19 bool
+	var q19 string
 	var q20 string
-	var q21 int
+	var q21 bool
+	var q22 string
+	var q23 int
 	cmd := &cobra.Command{
 		Use:   "list",
 		Short: "Ausgaben auflisten",
@@ -301,53 +303,59 @@ func newPurchasesListCmd(app *cli.App) *cobra.Command {
 			if cmd.Flags().Changed("date") {
 				q.Set("date", fmt.Sprint(q5))
 			}
+			if cmd.Flags().Changed("date-from") {
+				q.Set("date_from", fmt.Sprint(q6))
+			}
+			if cmd.Flags().Changed("date-to") {
+				q.Set("date_to", fmt.Sprint(q7))
+			}
 			if cmd.Flags().Changed("id") {
-				q.Set("id", fmt.Sprint(q6))
+				q.Set("id", fmt.Sprint(q8))
 			}
 			if cmd.Flags().Changed("identifier") {
-				q.Set("identifier", fmt.Sprint(q7))
+				q.Set("identifier", fmt.Sprint(q9))
 			}
 			if cmd.Flags().Changed("ids") {
-				q.Set("ids", fmt.Sprint(q8))
+				q.Set("ids", fmt.Sprint(q10))
 			}
 			if cmd.Flags().Changed("not-booked") {
-				q.Set("not_booked", fmt.Sprint(q9))
+				q.Set("not_booked", fmt.Sprint(q11))
 			}
 			if cmd.Flags().Changed("page") {
-				q.Set("page", fmt.Sprint(q10))
+				q.Set("page", fmt.Sprint(q12))
 			}
 			if cmd.Flags().Changed("partially-paid") {
-				q.Set("partially_paid", fmt.Sprint(q11))
+				q.Set("partially_paid", fmt.Sprint(q13))
 			}
 			if cmd.Flags().Changed("payment-method") {
-				q.Set("payment_method", fmt.Sprint(q12))
+				q.Set("payment_method", fmt.Sprint(q14))
 			}
 			if cmd.Flags().Changed("per-page") {
-				q.Set("per_page", fmt.Sprint(q13))
+				q.Set("per_page", fmt.Sprint(q15))
 			}
 			if cmd.Flags().Changed("receipt-identifier") {
-				q.Set("receipt_identifier", fmt.Sprint(q14))
+				q.Set("receipt_identifier", fmt.Sprint(q16))
 			}
 			if cmd.Flags().Changed("status") {
-				q.Set("status", fmt.Sprint(q15))
+				q.Set("status", fmt.Sprint(q17))
 			}
 			if cmd.Flags().Changed("tag-ids") {
-				q.Set("tag_ids", fmt.Sprint(q16))
+				q.Set("tag_ids", fmt.Sprint(q18))
 			}
 			if cmd.Flags().Changed("tags") {
-				q.Set("tags", fmt.Sprint(q17))
+				q.Set("tags", fmt.Sprint(q19))
 			}
 			if cmd.Flags().Changed("term") {
-				q.Set("term", fmt.Sprint(q18))
+				q.Set("term", fmt.Sprint(q20))
 			}
 			if cmd.Flags().Changed("unpaid") {
-				q.Set("unpaid", fmt.Sprint(q19))
+				q.Set("unpaid", fmt.Sprint(q21))
 			}
 			if cmd.Flags().Changed("updated-after") {
-				q.Set("updated_after", fmt.Sprint(q20))
+				q.Set("updated_after", fmt.Sprint(q22))
 			}
 			if cmd.Flags().Changed("user-id") {
-				q.Set("user_id", fmt.Sprint(q21))
+				q.Set("user_id", fmt.Sprint(q23))
 			}
 			return app.Execute(cmd.Context(), client.Request{
 				Method: "GET",
@@ -362,23 +370,25 @@ func newPurchasesListCmd(app *cli.App) *cobra.Command {
 	f.IntVar(&q2, "category-id", 0, "")
 	f.IntVar(&q3, "company-id", 0, "Supplier company ID. Use `0` for purchases without supplier.")
 	f.StringVar(&q4, "custom-properties", "", "Filter by custom field values.")
-	f.StringVar(&q5, "date", "", "Date range, e.g. `2020-02-01:2020-02-22`.")
-	f.StringVar(&q6, "id", "", "Legacy alias for filtering by purchase ID (single ID or comma-separated list).")
-	f.StringVar(&q7, "identifier", "", "")
-	f.StringVar(&q8, "ids", "", "Comma-separated IDs.")
-	f.BoolVar(&q9, "not-booked", false, "")
-	f.IntVar(&q10, "page", 0, "Page number, starting at 1.")
-	f.BoolVar(&q11, "partially-paid", false, "")
-	f.StringVar(&q12, "payment-method", "", "")
-	f.IntVar(&q13, "per-page", 0, "Page size.")
-	f.StringVar(&q14, "receipt-identifier", "", "")
-	f.StringVar(&q15, "status", "", "")
-	f.StringVar(&q16, "tag-ids", "", "Comma-separated list of tag IDs.")
-	f.StringVar(&q17, "tags", "", "Comma-separated list of tag names.")
-	f.StringVar(&q18, "term", "", "")
-	f.BoolVar(&q19, "unpaid", false, "")
-	f.StringVar(&q20, "updated-after", "", "ISO 8601 UTC timestamp (e.g. `2026-01-31T14:30:00Z`).")
-	f.IntVar(&q21, "user-id", 0, "User ID (responsible for purchase)")
+	f.StringVar(&q5, "date", "", "Use `date_from`/`date_to` instead. Date range, e.g. `2020-02-01:2020-02-22`.")
+	f.StringVar(&q6, "date-from", "", "Purchase date range start. Format: YYYY-MM-DD (e.g. `2026-01-01`). See also date_to.")
+	f.StringVar(&q7, "date-to", "", "Purchase date range end. Format: YYYY-MM-DD (e.g. `2026-01-31`). See also date_from.")
+	f.StringVar(&q8, "id", "", "Legacy alias for filtering by purchase ID (single ID or comma-separated list).")
+	f.StringVar(&q9, "identifier", "", "")
+	f.StringVar(&q10, "ids", "", "Comma-separated IDs.")
+	f.BoolVar(&q11, "not-booked", false, "")
+	f.IntVar(&q12, "page", 0, "Page number, starting at 1.")
+	f.BoolVar(&q13, "partially-paid", false, "")
+	f.StringVar(&q14, "payment-method", "", "")
+	f.IntVar(&q15, "per-page", 0, "Page size.")
+	f.StringVar(&q16, "receipt-identifier", "", "")
+	f.StringVar(&q17, "status", "", "")
+	f.StringVar(&q18, "tag-ids", "", "Comma-separated list of tag IDs.")
+	f.StringVar(&q19, "tags", "", "Comma-separated list of tag names.")
+	f.StringVar(&q20, "term", "", "")
+	f.BoolVar(&q21, "unpaid", false, "")
+	f.StringVar(&q22, "updated-after", "", "ISO 8601 UTC timestamp (e.g. `2026-01-31T14:30:00Z`).")
+	f.IntVar(&q23, "user-id", 0, "User ID (responsible for purchase)")
 	return cmd
 }
 

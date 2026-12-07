@@ -50,17 +50,19 @@ func newInvoicesCreateCmd(app *cli.App) *cobra.Command {
 	var v12 int
 	var v13 int
 	var v14 int
-	var v15 bool
-	var v16 int
-	var v17 string
-	var v18 string
+	var v15 int
+	var v16 string
+	var v17 bool
+	var v18 int
 	var v19 string
 	var v20 string
 	var v21 string
-	var v22 float64
+	var v22 string
 	var v23 string
-	var v24 int
-	var v25 bool
+	var v24 float64
+	var v25 string
+	var v26 int
+	var v27 bool
 	var data string
 	cmd := &cobra.Command{
 		Use:   "create",
@@ -117,38 +119,44 @@ func newInvoicesCreateCmd(app *cli.App) *cobra.Command {
 			if cmd.Flags().Changed("offer-id") {
 				body["offer_id"] = v14
 			}
+			if cmd.Flags().Changed("payment-account-id") {
+				body["payment_account_id"] = v15
+			}
+			if cmd.Flags().Changed("payment-means") {
+				body["payment_means"] = v16
+			}
 			if cmd.Flags().Changed("print-detail-columns") {
-				body["print_detail_columns"] = v15
+				body["print_detail_columns"] = v17
 			}
 			if cmd.Flags().Changed("project-id") {
-				body["project_id"] = v16
+				body["project_id"] = v18
 			}
 			if cmd.Flags().Changed("recipient-address") {
-				body["recipient_address"] = v17
+				body["recipient_address"] = v19
 			}
 			if cmd.Flags().Changed("salutation") {
-				body["salutation"] = v18
+				body["salutation"] = v20
 			}
 			if cmd.Flags().Changed("service-period-from") {
-				body["service_period_from"] = v19
+				body["service_period_from"] = v21
 			}
 			if cmd.Flags().Changed("service-period-to") {
-				body["service_period_to"] = v20
+				body["service_period_to"] = v22
 			}
 			if cmd.Flags().Changed("status") {
-				body["status"] = v21
+				body["status"] = v23
 			}
 			if cmd.Flags().Changed("tax") {
-				body["tax"] = v22
+				body["tax"] = v24
 			}
 			if cmd.Flags().Changed("title") {
-				body["title"] = v23
+				body["title"] = v25
 			}
 			if cmd.Flags().Changed("vat-code-id") {
-				body["vat_code_id"] = v24
+				body["vat_code_id"] = v26
 			}
 			if cmd.Flags().Changed("without-letter-paper") {
-				body["without_letter_paper"] = v25
+				body["without_letter_paper"] = v27
 			}
 			raw, err := cli.EncodeBody(body)
 			if err != nil {
@@ -173,21 +181,23 @@ func newInvoicesCreateCmd(app *cli.App) *cobra.Command {
 	f.Float64Var(&v8, "discount", 0, "Discount value.")
 	f.StringVar(&v9, "due-date", "", "Due date.")
 	f.StringVar(&v10, "footer", "", "Footer text. Supports template variables such as `{identifier}`, `{gross_total}`, `{net_total}`, `{user}`, `{me}`, and more.")
-	f.StringVar(&v11, "identifier", "", "Optional custom invoice number.")
+	f.StringVar(&v11, "identifier", "", "Optional custom invoice number. Only applied when the invoice number range is set to manual numbering;")
 	f.IntVar(&v12, "internal-contact-id", 0, "Internal contact user ID.")
 	f.IntVar(&v13, "letter-paper-id", 0, "Letter paper ID to use for this invoice. When omitted, the account's default invoice letter paper is used. If `without_letter_paper` is set to `true`, this field is ignored. Available letter papers can be fetched via `GET /api/v1/letter_papers`.")
 	f.IntVar(&v14, "offer-id", 0, "Optional source offer ID.")
-	f.BoolVar(&v15, "print-detail-columns", false, "Include detailed columns in print layouts.")
-	f.IntVar(&v16, "project-id", 0, "Optional project ID.")
-	f.StringVar(&v17, "recipient-address", "", "Recipient address.")
-	f.StringVar(&v18, "salutation", "", "Salutation text. Supports template variables such as `{salutation}`, `{recipient}`, `{company_name}`, `{date}`, `{due_date}`, and more.")
-	f.StringVar(&v19, "service-period-from", "", "Service period start. Use together with `service_period_to`.")
-	f.StringVar(&v20, "service-period-to", "", "Service period end. Use together with `service_period_from`.")
-	f.StringVar(&v21, "status", "", "Initial invoice status. When omitted, the backend applies its default behavior.")
-	f.Float64Var(&v22, "tax", 0, "Deprecated. VAT/tax percentage. Use `vat_code_id` instead. When `vat_code_id` is provided, this field is ignored.")
-	f.StringVar(&v23, "title", "", "Invoice title.")
-	f.IntVar(&v24, "vat-code-id", 0, "VAT code ID for this invoice. Takes precedence over the deprecated `tax` field. Available VAT codes can be fetched via `GET /api/v1/vat_code_sales`.")
-	f.BoolVar(&v25, "without-letter-paper", false, "When set to `true`, creates the invoice without letter paper (white). This takes precedence over `letter_paper_id`.")
+	f.IntVar(&v15, "payment-account-id", 0, "Payment account receiving the payment. When omitted, derived from the customer's default payment account")
+	f.StringVar(&v16, "payment-means", "", "Payment means for this invoice. When omitted, derived from the customer's e-invoice configuration")
+	f.BoolVar(&v17, "print-detail-columns", false, "Include detailed columns in print layouts.")
+	f.IntVar(&v18, "project-id", 0, "Optional project ID.")
+	f.StringVar(&v19, "recipient-address", "", "Recipient address.")
+	f.StringVar(&v20, "salutation", "", "Salutation text. Supports template variables such as `{salutation}`, `{recipient}`, `{company_name}`, `{date}`, `{due_date}`, and more.")
+	f.StringVar(&v21, "service-period-from", "", "Service period start. Use together with `service_period_to`.")
+	f.StringVar(&v22, "service-period-to", "", "Service period end. Use together with `service_period_from`.")
+	f.StringVar(&v23, "status", "", "Initial invoice status. When omitted, the backend applies its default behavior.")
+	f.Float64Var(&v24, "tax", 0, "Deprecated. VAT/tax percentage. Use `vat_code_id` instead. When `vat_code_id` is provided, this field is ignored.")
+	f.StringVar(&v25, "title", "", "Invoice title.")
+	f.IntVar(&v26, "vat-code-id", 0, "VAT code ID for this invoice. Takes precedence over the deprecated `tax` field. Available VAT codes can be fetched via `GET /api/v1/vat_code_sales`.")
+	f.BoolVar(&v27, "without-letter-paper", false, "When set to `true`, creates the invoice without letter paper (white). This takes precedence over `letter_paper_id`.")
 	f.StringVar(&data, "data", "", "request body as JSON object")
 	return cmd
 }
@@ -362,7 +372,7 @@ func newInvoicesListCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&q11, "service-period-from", "", "Service period start. Format: YYYY-MM-DD (e.g. `2026-01-01`).")
 	f.StringVar(&q12, "service-period-to", "", "Service period end. Format: YYYY-MM-DD (e.g. `2026-01-31`).")
 	f.StringVar(&q13, "sort-by", "", "Field and optional direction, e.g. `title desc`.")
-	f.StringVar(&q14, "status", "", "Comma-separated API statuses.")
+	f.StringVar(&q14, "status", "", "Comma-separated API statuses: `draft`, `created`, `sent`, `partially_paid`, `paid`, `overdue`, `ignored`, `disregarded`. `disregarded` invoices are only returned with `include_disregarded=true`.")
 	f.StringVar(&q15, "tags", "", "Comma-separated list of tag names.")
 	f.StringVar(&q16, "term", "", "")
 	f.StringVar(&q17, "updated-after", "", "ISO 8601 UTC timestamp (e.g. `2026-01-31T14:30:00Z`).")
@@ -373,9 +383,10 @@ func newInvoicesLockedListCmd(app *cli.App) *cobra.Command {
 	var q0 string
 	var q1 string
 	var q2 string
-	var q3 int
+	var q3 bool
 	var q4 int
-	var q5 string
+	var q5 int
+	var q6 string
 	cmd := &cobra.Command{
 		Use:   "locked-list",
 		Short: "Gesperrte Rechnungen auflisten",
@@ -392,14 +403,17 @@ func newInvoicesLockedListCmd(app *cli.App) *cobra.Command {
 			if cmd.Flags().Changed("identifier") {
 				q.Set("identifier", fmt.Sprint(q2))
 			}
+			if cmd.Flags().Changed("include-disregarded") {
+				q.Set("include_disregarded", fmt.Sprint(q3))
+			}
 			if cmd.Flags().Changed("page") {
-				q.Set("page", fmt.Sprint(q3))
+				q.Set("page", fmt.Sprint(q4))
 			}
 			if cmd.Flags().Changed("per-page") {
-				q.Set("per_page", fmt.Sprint(q4))
+				q.Set("per_page", fmt.Sprint(q5))
 			}
 			if cmd.Flags().Changed("status") {
-				q.Set("status", fmt.Sprint(q5))
+				q.Set("status", fmt.Sprint(q6))
 			}
 			return app.Execute(cmd.Context(), client.Request{
 				Method: "GET",
@@ -412,9 +426,10 @@ func newInvoicesLockedListCmd(app *cli.App) *cobra.Command {
 	f.StringVar(&q0, "date-from", "", "Invoice date range start. Format: YYYY-MM-DD (e.g. `2026-01-01`).")
 	f.StringVar(&q1, "date-to", "", "Invoice date range end. Format: YYYY-MM-DD (e.g. `2026-01-31`).")
 	f.StringVar(&q2, "identifier", "", "")
-	f.IntVar(&q3, "page", 0, "Page number, starting at 1.")
-	f.IntVar(&q4, "per-page", 0, "Page size.")
-	f.StringVar(&q5, "status", "", "")
+	f.BoolVar(&q3, "include-disregarded", false, "")
+	f.IntVar(&q4, "page", 0, "Page number, starting at 1.")
+	f.IntVar(&q5, "per-page", 0, "Page size.")
+	f.StringVar(&q6, "status", "", "Comma-separated API statuses: `draft`, `created`, `sent`, `partially_paid`, `paid`, `overdue`, `ignored`, `disregarded`. `disregarded` invoices are only returned with `include_disregarded=true`.")
 	return cmd
 }
 

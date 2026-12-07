@@ -111,12 +111,13 @@ func newAccountCatalogServicesItemsCreateCmd(app *cli.App) *cobra.Command {
 	var v6 bool
 	var v7 string
 	var v8 float64
-	var v9 string
+	var v9 int
 	var v10 string
 	var v11 string
 	var v12 string
-	var v13 float64
+	var v13 string
 	var v14 float64
+	var v15 float64
 	var data string
 	cmd := &cobra.Command{
 		Use:   "items-create <catalog-service-id>",
@@ -156,23 +157,26 @@ func newAccountCatalogServicesItemsCreateCmd(app *cli.App) *cobra.Command {
 			if cmd.Flags().Changed("quantity") {
 				body["quantity"] = v8
 			}
+			if cmd.Flags().Changed("revenue-category-id") {
+				body["revenue_category_id"] = v9
+			}
 			if cmd.Flags().Changed("subtotal-type") {
-				body["subtotal_type"] = v9
+				body["subtotal_type"] = v10
 			}
 			if cmd.Flags().Changed("title") {
-				body["title"] = v10
+				body["title"] = v11
 			}
 			if cmd.Flags().Changed("type") {
-				body["type"] = v11
+				body["type"] = v12
 			}
 			if cmd.Flags().Changed("unit") {
-				body["unit"] = v12
+				body["unit"] = v13
 			}
 			if cmd.Flags().Changed("unit-cost") {
-				body["unit_cost"] = v13
+				body["unit_cost"] = v14
 			}
 			if cmd.Flags().Changed("unit-price") {
-				body["unit_price"] = v14
+				body["unit_price"] = v15
 			}
 			raw, err := cli.EncodeBody(body)
 			if err != nil {
@@ -195,12 +199,13 @@ func newAccountCatalogServicesItemsCreateCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v6, "part", false, "")
 	f.StringVar(&v7, "position-group-display", "", "")
 	f.Float64Var(&v8, "quantity", 0, "")
-	f.StringVar(&v9, "subtotal-type", "", "")
-	f.StringVar(&v10, "title", "", "")
-	f.StringVar(&v11, "type", "", "")
-	f.StringVar(&v12, "unit", "", "")
-	f.Float64Var(&v13, "unit-cost", 0, "")
-	f.Float64Var(&v14, "unit-price", 0, "")
+	f.IntVar(&v9, "revenue-category-id", 0, "")
+	f.StringVar(&v10, "subtotal-type", "", "")
+	f.StringVar(&v11, "title", "", "")
+	f.StringVar(&v12, "type", "", "")
+	f.StringVar(&v13, "unit", "", "")
+	f.Float64Var(&v14, "unit-cost", 0, "")
+	f.Float64Var(&v15, "unit-price", 0, "")
 	f.StringVar(&data, "data", "", "request body as JSON object")
 	return cmd
 }
@@ -251,12 +256,13 @@ func newAccountCatalogServicesItemsPatchCmd(app *cli.App) *cobra.Command {
 	var v6 bool
 	var v7 string
 	var v8 float64
-	var v9 string
+	var v9 int
 	var v10 string
 	var v11 string
 	var v12 string
-	var v13 float64
+	var v13 string
 	var v14 float64
+	var v15 float64
 	var data string
 	cmd := &cobra.Command{
 		Use:   "items-patch <catalog-service-id> <id>",
@@ -297,23 +303,26 @@ func newAccountCatalogServicesItemsPatchCmd(app *cli.App) *cobra.Command {
 			if cmd.Flags().Changed("quantity") {
 				body["quantity"] = v8
 			}
+			if cmd.Flags().Changed("revenue-category-id") {
+				body["revenue_category_id"] = v9
+			}
 			if cmd.Flags().Changed("subtotal-type") {
-				body["subtotal_type"] = v9
+				body["subtotal_type"] = v10
 			}
 			if cmd.Flags().Changed("title") {
-				body["title"] = v10
+				body["title"] = v11
 			}
 			if cmd.Flags().Changed("type") {
-				body["type"] = v11
+				body["type"] = v12
 			}
 			if cmd.Flags().Changed("unit") {
-				body["unit"] = v12
+				body["unit"] = v13
 			}
 			if cmd.Flags().Changed("unit-cost") {
-				body["unit_cost"] = v13
+				body["unit_cost"] = v14
 			}
 			if cmd.Flags().Changed("unit-price") {
-				body["unit_price"] = v14
+				body["unit_price"] = v15
 			}
 			raw, err := cli.EncodeBody(body)
 			if err != nil {
@@ -336,12 +345,13 @@ func newAccountCatalogServicesItemsPatchCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v6, "part", false, "")
 	f.StringVar(&v7, "position-group-display", "", "")
 	f.Float64Var(&v8, "quantity", 0, "")
-	f.StringVar(&v9, "subtotal-type", "", "")
-	f.StringVar(&v10, "title", "", "")
-	f.StringVar(&v11, "type", "", "")
-	f.StringVar(&v12, "unit", "", "")
-	f.Float64Var(&v13, "unit-cost", 0, "")
-	f.Float64Var(&v14, "unit-price", 0, "")
+	f.IntVar(&v9, "revenue-category-id", 0, "")
+	f.StringVar(&v10, "subtotal-type", "", "")
+	f.StringVar(&v11, "title", "", "")
+	f.StringVar(&v12, "type", "", "")
+	f.StringVar(&v13, "unit", "", "")
+	f.Float64Var(&v14, "unit-cost", 0, "")
+	f.Float64Var(&v15, "unit-price", 0, "")
 	f.StringVar(&data, "data", "", "request body as JSON object")
 	return cmd
 }
@@ -356,12 +366,13 @@ func newAccountCatalogServicesItemsUpdateCmd(app *cli.App) *cobra.Command {
 	var v6 bool
 	var v7 string
 	var v8 float64
-	var v9 string
+	var v9 int
 	var v10 string
 	var v11 string
 	var v12 string
-	var v13 float64
+	var v13 string
 	var v14 float64
+	var v15 float64
 	var data string
 	cmd := &cobra.Command{
 		Use:   "items-update <catalog-service-id> <id>",
@@ -402,23 +413,26 @@ func newAccountCatalogServicesItemsUpdateCmd(app *cli.App) *cobra.Command {
 			if cmd.Flags().Changed("quantity") {
 				body["quantity"] = v8
 			}
+			if cmd.Flags().Changed("revenue-category-id") {
+				body["revenue_category_id"] = v9
+			}
 			if cmd.Flags().Changed("subtotal-type") {
-				body["subtotal_type"] = v9
+				body["subtotal_type"] = v10
 			}
 			if cmd.Flags().Changed("title") {
-				body["title"] = v10
+				body["title"] = v11
 			}
 			if cmd.Flags().Changed("type") {
-				body["type"] = v11
+				body["type"] = v12
 			}
 			if cmd.Flags().Changed("unit") {
-				body["unit"] = v12
+				body["unit"] = v13
 			}
 			if cmd.Flags().Changed("unit-cost") {
-				body["unit_cost"] = v13
+				body["unit_cost"] = v14
 			}
 			if cmd.Flags().Changed("unit-price") {
-				body["unit_price"] = v14
+				body["unit_price"] = v15
 			}
 			raw, err := cli.EncodeBody(body)
 			if err != nil {
@@ -441,12 +455,13 @@ func newAccountCatalogServicesItemsUpdateCmd(app *cli.App) *cobra.Command {
 	f.BoolVar(&v6, "part", false, "")
 	f.StringVar(&v7, "position-group-display", "", "")
 	f.Float64Var(&v8, "quantity", 0, "")
-	f.StringVar(&v9, "subtotal-type", "", "")
-	f.StringVar(&v10, "title", "", "")
-	f.StringVar(&v11, "type", "", "")
-	f.StringVar(&v12, "unit", "", "")
-	f.Float64Var(&v13, "unit-cost", 0, "")
-	f.Float64Var(&v14, "unit-price", 0, "")
+	f.IntVar(&v9, "revenue-category-id", 0, "")
+	f.StringVar(&v10, "subtotal-type", "", "")
+	f.StringVar(&v11, "title", "", "")
+	f.StringVar(&v12, "type", "", "")
+	f.StringVar(&v13, "unit", "", "")
+	f.Float64Var(&v14, "unit-cost", 0, "")
+	f.Float64Var(&v15, "unit-price", 0, "")
 	f.StringVar(&data, "data", "", "request body as JSON object")
 	return cmd
 }

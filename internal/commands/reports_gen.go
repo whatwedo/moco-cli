@@ -97,7 +97,7 @@ func newReportsCashflowGetCmd(app *cli.App) *cobra.Command {
 	}
 	f := cmd.Flags()
 	f.StringVar(&q0, "from", "", "Report range start. Format: YYYY-MM-DD (e.g. `2026-01-01`).")
-	f.StringArrayVar(&q1, "kinds", nil, "")
+	f.StringArrayVar(&q1, "kinds", nil, "Filter by record kinds. Pass multiple values as `kinds[]=a&kinds[]=b` (repeating `kinds=` without brackets keeps only the last value). If omitted, all kinds are included. `outgoing_fix_costs` includes planned fixed costs.")
 	f.IntVar(&q2, "page", 0, "Page number, starting at 1.")
 	f.IntVar(&q3, "per-page", 0, "Page size.")
 	f.StringVar(&q4, "term", "", "")
@@ -151,7 +151,7 @@ func newReportsFinanceGetCmd(app *cli.App) *cobra.Command {
 	f := cmd.Flags()
 	f.IntVar(&q0, "company-id", 0, "")
 	f.StringVar(&q1, "from", "", "Report range start. Format: YYYY-MM-DD (e.g. `2026-01-01`).")
-	f.StringArrayVar(&q2, "kinds", nil, "")
+	f.StringArrayVar(&q2, "kinds", nil, "Filter by record kinds. Pass multiple values as `kinds[]=a&kinds[]=b` (repeating `kinds=` without brackets keeps only the last value). If omitted, all kinds are included.")
 	f.IntVar(&q3, "page", 0, "Page number, starting at 1.")
 	f.IntVar(&q4, "per-page", 0, "Page size.")
 	f.StringVar(&q5, "term", "", "")
